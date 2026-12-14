@@ -1,0 +1,37 @@
+# Enterprise ITSM Incident Copilot
+
+障害対応で担当者が複数の情報源を集め、照合し、復旧方法を判断する作業を支援する。現在は本番・試作の設計案と、VPNの相関判定、OCR、アラーム検索の単独検証まで。統合アプリは未実装。
+
+## 別のPCで再開する
+
+```powershell
+git clone https://github.com/Tomohiro-Tamura-Pr/Final.git
+Set-Location Final
+```
+
+1. [引き継ぎ](HANDOFF.md)冒頭で進捗を確認する。Codexではこのフォルダーを開き、[末尾の開始プロンプト](HANDOFF.md#新規チャット用の開始プロンプト)を新規チャットに貼り付ける。[作業規約](AGENTS.md)の共通規約は単独クローン用に[控え](docs/COMMON_RULES.md)を収録した。
+2. 要件照合時は、配布元から正規に入手した英語原本を直下に `AI-Powered_Enterprise_ITSM_Incident_Copilot.pdf` として置く。下記でSHA-256を確認する。日本語参考版、研修教材、利用明細は別管理。原本がない場合は要件の再照合を保留する。
+3. 公開データの分析を再現する場合は[取得手順](data/README.md)を実行する。外部データやPDFを指すローカルリンクは配置後に使える。過去の記録中の `Final/` はクローン先のルートを表す。
+
+```powershell
+Get-FileHash .\AI-Powered_Enterprise_ITSM_Incident_Copilot.pdf -Algorithm SHA256
+# BCF77E3009FF92523BBCE6955EC552F9A3E96F399365FE33BBF4F8C72023274B
+```
+
+## 単独検証を再現する場合
+
+検証時の環境はWindows、Python 3.14.10、pytest 9.2.0。次のコマンドはリポジトリ直下から実行する。仮想環境とテスト用のpytestが既にあればセットアップを省略できる。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pytest==9.2.0
+.\.venv\Scripts\python.exe -B -m pytest --disable-plugin-autoload -q -p no:cacheprovider .poc
+```
+
+- VPNの2条件とアラーム検索の境界試験の計3件は外部データ不要。入力例とOCRの測定記録はこのプロジェクトの合成例と測定結果。
+- SQLiteの計測にはアラームの474台版が必要。復元後に `python -B .poc/alarm-lookup/benchmark.py` を実行し、151条件の一致を確認する。処理時間は端末によって変わる。
+- OCRはWindowsの英語認識環境で [初回測定](.poc/ocr/RESULTS.md) と [拡大比較](.poc/ocr/COMPARISON.md) を参照する。リポジトリ直下でのパスは `.\.poc\ocr\measure-ocr.ps1` と `.\.poc\ocr\compare-ocr.ps1`。
+
+## 判断の根拠
+
+[業務課題・費用](docs/BUSINESS.md) · [要件](docs/REQUIREMENTS.md) · [受入条件](docs/ACCEPTANCE.md) · [進行計画](docs/PLAN.md) · [本番設計](docs/PRODUCTION.md) · [試作設計](docs/PROTOTYPE.md) · [検証結果](docs/PRECHECK.md) · [決定記録](docs/DECISION_LOG.md)

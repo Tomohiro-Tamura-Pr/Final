@@ -1,0 +1,24 @@
+# 取得したデータとローカル資料
+/data/*
+!/data/README.md
+!/data/sources.tsv
+/.local/
+*.pdf
+*.zip
+*.tar
+*.gz
+*.log
+*.db
+*.sqlite*
+*.gguf
+*.safetensors
+
+# ローカル設定・認証・実行環境
+.env
+.env.*
+*.pem
+*.key
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/

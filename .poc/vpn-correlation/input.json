@@ -1,0 +1,14 @@
+{
+  "symptom": "VPN不通",
+  "reported_at": "2026-12-14T00:00:00Z",
+  "alarm": {
+    "alarm_id": "AL-01",
+    "gateway": "X",
+    "received_at": "2026-12-14T00:00:00Z"
+  },
+  "routes_observed_at": "2026-12-13T23:59:00Z",
+  "routes": {
+    "1": {"A": "X", "B": "X", "C": "Y"},
+    "2": {"A": "X", "B": null, "C": "Y"}
+  }
+}

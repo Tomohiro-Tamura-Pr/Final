@@ -1,8 +1,12 @@
 # Enterprise ITSM Incident Copilot
 
-障害対応で担当者が複数の情報源を集め、照合し、復旧方法を判断する作業を支援する。現在は本番・試作の設計案と、VPNの相関判定、OCR、アラーム検索、個別調査と共通調査の単独検証まで。統合アプリは未実装。
+障害対応で担当者が分散した情報を照合し、復旧方法を判断する作業を支援する。相関・検索・回答等の限定検証を実施し、技術選定に向けた再検証を計画中。統合アプリは未実装。
+
+**技術選定**　[PoC・検証計画](docs/POC_VALIDATION.md) · [具体的な候補27モデル](docs/MODEL_CANDIDATES.md) · [Qwen3-0.6Bを含む比較条件](docs/MODEL_CANDIDATES.md#L55)
 
 [推論を呼ぶ条件](docs/INFERENCE.md) · [比較する業務と技術](docs/EXPERIMENTS.md) · [別PCでの版の照合と実行手順](docs/EXPERIMENTS.md#gitで別pcに渡す設計)
+
+今回の設計共有には、追加検証のローカル資料（`.poc/automatic-correlation/`、`.poc/evidence/`、`.poc/loop/`、`.poc/reuse7/`）、モデル本体、外部データ、配布PDFを含めない。計画書には既存の実測値と今後の仮説を分けて記載した。
 
 ## 別のPCで再開する
 

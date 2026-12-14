@@ -2,8 +2,17 @@
 
 ## 現在地と再開手順（2026-12-14）
 
-- MIG-02。Lead FDEの指示でDEC-028と同じ範囲のGitHub共有を更新。DEC-038までの資料とCMP-A1の合成入力・正解・比較処理・テスト・測定記録を含む。配布PDF、外部データ、個別の利用明細は除外。EXP-08実行とGate 3は引き続き保留。
-- SPEC-A3（DEC-038）。[PoCの実施順と評価票](docs/POC_SCORECARD.md) 131931F0、[比較計画](docs/EXPERIMENTS.md) 49F2F467、PLAN 32BEE297、DEC 1DAA475D。全9項目。独立監査で採点時刻と手順の入出力を修正・再確認。次の判断は評価案と初回EXP-08だけの実行。未整理の合成記録12例×4方式を端末内で比較し、自動相関の誤りと証拠不足を分ける。推論・モデル取得・外部通信・本体変更なし。実験未着手、方式未採用。Astraは同一チャットで圧縮2回を確認。移行後は新規チャットで0回から開始。
+- MOD-A（DEC-042、圧縮1回）。[候補台帳](docs/MODEL_CANDIDATES.md)に生成用Qwen3-0.6Bを含む27モデルを登録し、[計画](docs/POC_VALIDATION.md)に反映。GitHub共有は設計と関連記録に限定。追加実験のパスはローカル資料。初回60条件は維持。取得・課金・実験・採用保留。
+- VAL-A（DEC-041、圧縮1回）。[技術選定のためのPoC・検証計画案](docs/POC_VALIDATION.md)の初版監査後の版8C85D983を作成。VAL-Qの指摘（業務比較、負荷、検索分母、選抜群と実験条件）を修正し再照合済み。既存評価票の閾値を維持し、旧群は回帰用。候補・対照の登録、正解分割、単体・組み合わせ・反復・再構築を経て判断する。既存モデルのみの制約を維持。実験・採用・Gate 3は保留。
+- Astra（SEL-02、圧縮1回）。保存済みの問別結果（`.poc/loop/search.scores.json`）の再集計で、正解あり12問のRecall@5はB→Cが改善3・同率8・悪化1（VPNの現行手順）、C→Dが改善3・同率9。全12問に受付製品名とコードがあり、Dで初めて両方を参照。再順位付け方式単独の優位性、固定追加照会に対するEの優位性、顧客環境の費用対効果は未立証。Eは比較基準。採点条件の変更・追加実験・採用なし。
+- Astra（SEL-01、圧縮1回）。Lead FDEが[DEC-026](docs/DECISION_LOG.md#L154)・031・035を再確認。顧客向けの技術選定では、研修での利用歴と端末への導入状況を採用根拠から外す。試作と本番で、顧客要件、より単純な代案との比較、得失、未検証条件を示す。方式の実測と個別製品の優位性を区別する。技術採用なし。
+- Astra（SUM-01、同一チャットで圧縮1回）。DEC-040までの検証済みの技術・構成、精度と評価点を整理。追加実験・技術採用なし。
+- LOOP-A（DEC-040、圧縮0回）。固定比較と監査（`.poc/loop/README.md`） 56DB35DE、lock 9975D80F。A・E・F各12/12、B〜D各1/12。Eを次の基準候補、Fは本番の専門間連携として設計。追加検証は今回の未調整群を開発側へ移し、新規の親障害を使う。実API未検証、Gate 3・外部送信・全量生成・製品変更・課金保留。
+- CX-A（圧縮0回）。[Codex参考照合](docs/DECISION_LOG.md#cx-acodexの参考回答と縮退の範囲) は同じ固定抜粋12問で全問一致。CX-Q監査済み。個別正解非開示、一括提示。縮退時に代替生成の指定なし。実API、未知例、停止復帰は未検証。技術採用・送信・課金保留。
+- ALL-A（DEC-039、圧縮0回）。既存モデル予備評価（`.poc/evidence/README.md`） と EXP-07（`.poc/reuse7/README.md`）。01・02予備、03・06部分、07計測済み、08は再実施なし。00利用者試行なし、04・05条件未達。2モデルとも全12件で関連と出力。API方式は提案。候補取得・通信・課金・製品変更・全量生成・Gate 3は保留。
+- EXP-A8（DEC-038）評価方針承認、実行はEXP-08のみ。結果（`.poc/automatic-correlation/README.md`） 01F89789。A 0、B 1、C 10、D 12例正答。EXP-Q8で事前の配信順の偏りを修正・再照合し、結果監査で必須修正なし。Dの独立プール条件の適用可否と次のEXP-02は判断待ち。モデル取得・本体変更・公開なし。Gate 3保留。圧縮0回。
+- MIG-02。Lead FDEの指示でDEC-028と同じ範囲のGitHub共有を更新。DEC-038までの資料とCMP-A1の合成入力・正解・比較処理・テスト・測定記録を含む。配布PDF、外部データ、個別の利用明細は除外。共有時点ではEXP-08とGate 3は保留。
+- SPEC-A3（DEC-038）。[PoCの実施順と評価票](docs/POC_SCORECARD.md) 131931F0、[比較計画](docs/EXPERIMENTS.md) 49F2F467、PLAN 32BEE297、DEC 1DAA475D。全9項目。独立監査で採点時刻と手順の入出力を修正・再確認。当時の判断対象は評価案と初回EXP-08だけの実行。未整理の合成記録12例×4方式を端末内で比較し、自動相関の誤りと証拠不足を分ける。推論・モデル取得・外部通信・本体変更なし。提案時点で実験未着手、方式未採用。Astraは同一チャットで圧縮2回を確認。移行後は新規チャットで0回から開始。
 - POC-A2（DEC-037）。[推論を呼ぶ条件](docs/INFERENCE.md)と[検証パターン](docs/EXPERIMENTS.md)を整理。当初の次候補はEXP-01（反証の有無を表す正解ラベルを伏せ、同じ証拠で定型処理とモデルを比較）。EXP-07（再利用可能率と更新頻度）は別途。別PC共有は対象コミットに必要なファイルが含まれることを確認してから。追加実験と公開は未承認。
 - CMP-13（DEC-035）。技術は未採用。[機能別比較と組み合わせの検証](docs/PLAN.md#機能別の比較と組み合わせの検証)を先行。DEC-036の[初回比較](.poc/shared-investigation/README.md#実測結果)完了。照合28→16回、個別判断30回維持、先頭1件は優劣未判定。ピークメモリ増。適用範囲を広げる検証は未実施。
 - G3-13。Gate 2-A通過後の[判断順](docs/PLAN.md#step-13の判断順)。[技術案](docs/ADR.md) 8C4C587F、[作業計画](docs/WORKPLAN.md) B432C9C7、[費用仮説](docs/COST.md) 56ACCC5E。入力・例題の選択は保留。変更時は設計差分を再確認。Gate 3で初回W01〜04と実行範囲を判断する。試作31〜58人時に教材と独立監査等を含めず、期限内完了は未確定。
@@ -70,6 +79,36 @@ REV-0（2026-12-14）。Step 9までに担当交代後の状況把握と探索�
 PRE-01の利用記録は非公開で保管。本人の実働時間・請求額は未確認。
 
 ## 担当表
+
+|役割ID|作業ID・圧縮回数|対象|範囲|引き継ぎ|
+|---|---|---|---|---|
+|Astra|MOD-A・/root・1回|DEC-042、VAL-A 8C85D983、候補台帳EF37E0ED|候補と比較条件の明記、検証設計をGitHubに共有。モデル取得・実験なし|対象版と反映を確認|
+|Assurance|MOD-Q・/root/val_q・0回|DEC-042、候補台帳EF37E0ED、検証計画7B789142|モデル27件の区分・比較条件と計画の整合性を読取専用で独立確認しAstraへ。編集・実験・通信禁止|整合確認済み、必須修正なし。実測・利用許諾・費用は未確認。割当終了|
+|Astra|VAL-A・/root・1回|DEC-041、評価票131931F0、受入4ECEAA11|PoC再計画、計画へのリンク、決定と引き継ぎ。実験・技術採用なし|計画案をLead FDEへ|
+|Assurance|VAL-Q・/root/val_q・0回|原本BCF77E30、評価票131931F0、受入4ECEAA11、POC_VALIDATION E86D7477→8C85D983|再計画案の独立監査。読取と照合のみ、編集・外部通信・実験禁止。必須修正、限界、根拠をAstraへ|修正版の再照合完了、追加必須修正なし。独自式と完全一致の差は表記揺れ単独の効果ではない。割当終了|
+|Astra|LOOP-A・/root・0回|DEC-038、評価票131931F0、ACCEPTANCE 4ECEAA11、loop/protocol A2C0EAA1|A〜F固定比較と改善・結果をLead FDEへ。実験は.poc/loop限定、記録は引き継ぎ・決定。通信、取得、製品変更、全量生成禁止|LOOP-V監査済み。試作方式は未採用|
+|Business|LOOP-B・/root/blind1・0回|原本BCF77E30、評価票131931F0、ACCEPTANCE 4ECEAA11、loop/protocol A2C0EAA1|未調整12件の業務用合成例と独立正解を.poc/loop/blind/{cases,docs,gold}.jsonだけに作成。通信・他所編集・実験・採点禁止。Astraへハッシュと整合性のみ|初版完了。事前監査に伴い同担当がblind/support.jsonのみを追加、cases4AEBC078 docsCE6E1917 gold0BDCBFEFは変更禁止。support376118B0を照合し割当終了|
+|Engineering|LOOP-S・/root/reuse7・0回|loop/protocol A2C0EAA1、evidence bench0F8A562B、評価票131931F0|検索B〜Dの実装・開発群での改善とテストを.poc/loop/search内のみ。未調整群閲覧・実行、他所編集、通信、取得禁止。Astraへ結果と版を報告|検索A67DA0C5、テスト4件、割当終了|
+|Assurance|LOOP-Q・/root/qa_all・0回|protocol A2C0EAA1、freeze C61B8A5F、task 6B9EFD24、flow33E5707E、evaluate2012E932、blind cases4AEBC078 docsCE6E1917 gold0BDCBFEF、検索A67DA0C5|独立事前照合・採点監査、Astraへ不整合と限界。読取検算のみ、実験・編集・通信禁止|改訂版freeze7B18F17B task6DB9F862 support376118B0 evaluate688806A8 の事前再照合完了、割当終了。結果はLOOP-V参照|
+|Engineering|RAG-A・/root/raga・0回|loop/lock9975D80F task6DB9F862、init.log記載のA0.json|方式Aの独立回答。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/A.jsonlのみ作成し版をAstraへ。|DACD37D5 記録完了、割当終了|
+|Engineering|RAG-B・/root/ragb・0回|loop/lock9975D80F task6DB9F862、init.log記載のB0.json|方式Bの独立回答。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/B.jsonlのみ作成し版をAstraへ。|98255F6C 記録完了、割当終了|
+|Engineering|RAG-C・/root/ragc・0回|loop/lock9975D80F task6DB9F862、init.log記載のC0.json|方式Cの独立回答。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/C.jsonlのみ作成し版をAstraへ。|44956B9D 記録完了、割当終了|
+|Engineering|RAG-D・/root/ragd・0回|loop/lock9975D80F task6DB9F862、init.log記載のD0.json|方式Dの独立回答。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/D.jsonlのみ作成し版をAstraへ。|0A97A8E4 記録完了、割当終了|
+|Engineering|RAG-E・/root/rage・0回|loop/lock9975D80F task6DB9F862、init.log記載のE0.json|方式Eの独立回答。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/E1・E2.request.json と E.jsonlのみ作成し版をAstraへ。指定のflow.py expand経由だけで追加観測、FはHの引継ぎとF1参照可|DACD37D5 記録完了、割当終了|
+|Engineering|RAG-H・/root/ragh・0回|loop/lock9975D80F task6DB9F862、init.log記載のF0.json|方式Fの第1専門担当の調査と引継ぎ（H）。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/F1.request.json と引継ぎF.notes.jsonのみ作成し版をAstraへ。指定のflow.py expand経由だけで追加観測、FはHの引継ぎとF1参照可|F5FAEDC0 記録完了、割当終了|
+|Engineering|RAG-F・/root/ragf・0回|loop/lock9975D80F task6DB9F862、init.log記載のF0.json|方式Fの第2専門担当の追加調査と最終回答。必読・指定入力のみ。正解・他方式・採点・外部送信・再試行禁止。loop/F2.request.json と F.jsonlのみ作成し版をAstraへ。指定のflow.py expand経由だけで追加観測、FはHの引継ぎとF1参照可|DACD37D5 記録完了、割当終了|
+|Assurance|LOOP-V・/root/verify_loop・0回|原本BCF77E30、ACCEPTANCE4ECEAA11、loop/lock9975D80F、rank841E03FC、alternate722B7EE1、A/E DACD37D5 B98255F6C C44956B9D D0A97A8E4|LOOPの回答・証拠・評価ドリフトの独立検算。読取のみ。通信・編集・再推論禁止。Astraへ必須修正と限界を報告|A〜F結果監査。F1 288BA81F notes F5FAEDC0 F2 F91AEB81 F回答DACD37D5、集計885D2761。原記録と一致、割当終了|
+|Astra|CX-A・/root・0回|原本BCF77E30、DEC-039、EXP-01|縮退要件とCodexの参考判定を照合し、.poc/evidence/codex/、決定記録と引き継ぎのみ。外部API・製品変更・有料実験禁止。結果と限界をLead FDEへ|照合完了|
+|Engineering|CX-E・/root/cx_eval・0回|evidence task32A737D2、cases01392A1C、docs0061F299、bench0F8A562Bの39〜53行|Codexの参考回答。必読資料と指定入力のみ。正解・既存回答・採点・解法・通信・外部API・製品編集禁止。12問の生回答を .poc/evidence/codex/raw.jsonl のみへ1回記録しAstraへ報告|raw 76C7DAB5 記録完了、割当終了|
+|Assurance|CX-Q・/root/qa_all・0回|原本BCF77E30、evidence task32A737D2、cases01392A1C、docs0061F299、gold48EFF81D、score0449AF01|CX-Eの生回答と採点・縮退の解釈を独立監査し必須修正と限界をAstraへ。読取検算のみ。編集・再推論・通信禁止|raw 76C7DAB5、results 21BEE818、全12問と原本を独立照合。必須修正なし、割当終了|
+|Astra|ALL-A・/root・0回|DEC-038、評価票131931F0、比較計画49F2F467|残りPoC、評価データと判定・記録。製品変更・全量生成・有料利用・公開禁止。Lead FDEへ結果報告|予備結果・監査確認済み、テスト4件成功|
+|Engineering|ALL-E7・/root/reuse7・0回|比較計画49F2F467、評価票131931F0、CMP-A1 compare 7DCEC5AE|EXP-07の60条件、正解確認、テスト・計測・限界を .poc/reuse7/ のみ作成しAstraへ。既存標準ライブラリのみ。通信・取得・製品変更・他実験禁止|README FFCFE6E5、結果69B73A47、テスト2件成功、割当終了|
+|Assurance|ALL-Q・/root/qa_all・0回|原本BCF77E30、評価票131931F0、比較計画49F2F467、evidence plan165DCAF2 cases01392A1C docs0061F299 gold48EFF81D、reuse7 結果69B73A47 samples14D837FD|入力正解・評価範囲と各結果を独立監査、必須修正・限界をAstraへ。読取検算のみ、編集・実験・通信禁止|事前照合・EXP-07完了。evidence bench0F8A562B classify75768596 desk4B477C8F score0449AF01 task32A737D2 結果minilm D0FD76F4 masked A40B0CC3 classification 5EAF385F desk 06B6639F smollm F95DC218 qwen 3A25B99E score A94CE8FF、README 52710772 を独立照合、集計に必須修正なし・割当終了|
+
+|役割ID|作業ID・圧縮回数|対象|範囲|引き継ぎ|
+|---|---|---|---|---|
+|Astra|EXP-A8・/root・0回|DEC-038、評価票131931F0|EXP-08限定、.poc/automatic-correlation と決定・引き継ぎのみ。通信・製品変更・課金禁止。検証と監査結果をLead FDEへ|14:27 IST開始、14:31測定、監査完了|
+|Assurance|EXP-Q8・/root/audit8・0回|原本BCF77E30、評価票131931F0、streams 1850C7E4→C7E08474、expected 8CEA2527、procedure 007E9F79、protocol 527135E4、rules A656AF69|EXP-08の事前照合と結果の独立監査。読取・検算のみ。編集・実験実行・通信禁止。必須修正と未検証をAstraへ|事前再照合済み。結果01F89789、README A178134B、correlate 2D2707D0、measure AA6A718F、test DF5E8F0D を照合。必須修正なし、割当終了|
 
 | 役割ID | 作業ID・圧縮回数 | 対象 | 範囲 | 引き継ぎ |
 |---|---|---|---|---|
@@ -250,4 +289,4 @@ NW-04では、直列12台内の単独438群のうち全474台で単独は393群�
 
 ## 新規チャット用の開始プロンプト
 
-> AstraとしてFinalを引き継ぎ、AGENTS.md指定の4ファイルを全文再読してください。DEC-008〜038、PLAN.md、PRECHECK.mdと手元の資料を照合し、復旧状況を報告してください。原本やデータが欠けていれば未確認と明示してください。12/16の通し確認目標、12/18の発表期限、REL01の受領状況、Gate 2のA（DEC-034で通過）とB（VPN一例2条件は実施済み）を確認し、DEC-029・030に沿って現状業務と集約方針、LOAD-03の整理結果、ROLE-04とFUNC-05の提案・承認状況、DEMO-06の実証範囲とTECH-07の承認範囲（本番候補の説明方針）を照合してください。Step 13の3資料とG3-13の承認状況を確認し、DEC-035の比較方針とDEC-036の初回比較結果、DEC-037の推論・別PCの検証計画、DEC-038の評価票（docs/POC_SCORECARD.md）と最新の実行許可を照合してください。次は評価案とEXP-08の実行範囲の判断です。実行指示がある場合は再承認を求めず許可された範囲で進め、未承認なら判断事項を提示してください。削減率は未確定。実施済み検証の繰り返し、全量生成、本体実装、課金は行わないでください。
+> AstraとしてFinalを引き継ぎ、AGENTS.md指定の4ファイルを全文再読してください。DEC-008〜042、PLAN.md、PRECHECK.mdと手元の資料を照合し、復旧状況を報告してください。原本やデータが欠けていれば未確認と明示してください。12/16の通し確認目標、12/18の発表期限、REL01の受領状況、Gate 2のA（DEC-034で通過）とB（VPN一例2条件は実施済み）を確認し、DEC-029・030に沿って現状業務と集約方針、LOAD-03の整理結果、ROLE-04とFUNC-05の提案・承認状況、DEMO-06の実証範囲とTECH-07の承認範囲（本番候補の説明方針）を照合してください。Step 13の3資料とG3-13の承認状況を確認し、DEC-035の比較方針とDEC-036の初回比較結果、DEC-037の推論・別PCの検証計画、DEC-038の評価票（docs/POC_SCORECARD.md）と最新の実行許可を照合してください。DEC-039〜040とALL-A・CX-A・LOOP-Aの結果・限界を照合し、合成データと独立正解の準備、限定API比較の要否を確認してください。DEC-041とdocs/POC_VALIDATION.mdの段階、未承認事項、封印群、再現条件を確認してください。DEC-042とdocs/MODEL_CANDIDATES.mdでモデルIDと用途を照合してください。既存モデルのみの指示を維持し、外部送信、課金、取得は個別の許可が必要です。実行指示がある場合は再承認を求めず許可された範囲で進め、未承認なら判断事項を提示してください。削減率は未確定。未指示の再実行、全量生成、本体実装、課金は行わないでください。

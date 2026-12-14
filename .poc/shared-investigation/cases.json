@@ -1,0 +1,60 @@
+{
+  "vpn": {
+    "evidence": [
+      ["gw-a","09:00","r1","ops","AL-10"],
+      ["gw-b","09:00","r1","ops","AL-11"],
+      ["gw-a","09:00","r1","ops","PATH-12"],
+      ["gw-a","09:15","r1","public","AL-20"],
+      ["gw-a","09:00","r2","ops","AL-13"],
+      ["gw-a","09:00","r2","public","NOTICE-14"],
+      ["gw-b","09:00","r2","ops","AL-15"]
+    ],
+    "events": [
+      ["v01","V1","gw-a","09:00","r1","ops",false],
+      ["v02","V2","gw-a","09:00","r1","ops",false],
+      ["v03","V3","gw-b","09:00","r1","ops",false],
+      ["v04","V4","gw-a","09:00","r1","ops",true],
+      ["v05","V5",null,"09:00","r1","ops",false],
+      ["v02","V2","gw-a","09:00","r1","ops",false],
+      ["v06","V5","gw-a","09:00","r1","ops",false],
+      ["v07","V2","gw-a","09:00","r1","public",false],
+      ["v08","V6","gw-a","09:15","r1","ops",false],
+      ["v09","V1","gw-a","09:00","r2","ops",false],
+      ["v10","V2","gw-a","09:00","r2","public",false],
+      ["v11","V5","gw-a","09:00","r2","ops",false],
+      ["v12","V4","gw-a","09:00","r2","ops",true],
+      ["v13","V3","gw-b","09:00","r2","ops",false],
+      ["v14","V7","gw-a","09:00","r2","public",false],
+      ["v15","V8","gw-a","09:00","r2","ops",false]
+    ]
+  },
+  "app": {
+    "evidence": [
+      ["db-x","14:00","r1","public","LAT-31"],
+      ["db-y","14:00","r1","ops","LAT-32"],
+      ["db-x","14:00","r1","ops","POOL-33"],
+      ["db-x","14:15","r1","ops","LOCK-34"],
+      ["db-y","14:00","r2","ops","IO-36"],
+      ["db-z","14:00","r2","public","LAT-37"],
+      ["db-x","14:15","r2","ops","LOCK-38"]
+    ],
+    "events": [
+      ["a01","T1","db-x","14:00","r1","ops",false],
+      ["a02","T2","db-x","14:00","r1","ops",false],
+      ["a03","T3","db-x","14:00","r1","ops",true],
+      ["a04","T4","db-y","14:00","r1","ops",false],
+      ["a05","T5",null,"14:00","r1","public",false],
+      ["a06","T1","db-x","14:00","r1","public",false],
+      ["a07","T6","db-x","14:15","r1","ops",false],
+      ["a08","T5","db-x","14:00","r1","public",false],
+      ["a08","T5","db-x","14:00","r1","public",false],
+      ["a09","T2","db-x","14:00","r2","ops",false],
+      ["a10","T1","db-x","14:00","r2","public",false],
+      ["a11","T7","db-x","14:00","r2","ops",false],
+      ["a12","T4","db-y","14:00","r2","ops",false],
+      ["a13","T5","db-z","14:00","r2","public",false],
+      ["a14","T6","db-x","14:15","r2","ops",false],
+      ["a15","T8","db-z","14:00","r2","public",false]
+    ]
+  }
+}

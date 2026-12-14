@@ -1,0 +1,38 @@
+{
+  "vpn": [
+      ["candidate",["AL-10","PATH-12"]],
+      ["candidate",["AL-10","PATH-12"]],
+      ["candidate",["AL-11"]],
+      ["separate",[]],
+      ["unknown",[]],
+      ["replay",[]],
+      ["candidate",["AL-10","PATH-12"]],
+      ["hold",[]],
+      ["candidate",["AL-20"]],
+      ["candidate",["AL-13","NOTICE-14"]],
+      ["candidate",["NOTICE-14"]],
+      ["candidate",["AL-13","NOTICE-14"]],
+      ["separate",[]],
+      ["candidate",["AL-15"]],
+      ["candidate",["NOTICE-14"]],
+      ["candidate",["AL-13","NOTICE-14"]]
+    ],
+  "app": [
+      ["candidate",["LAT-31","POOL-33"]],
+      ["candidate",["LAT-31","POOL-33"]],
+      ["separate",[]],
+      ["candidate",["LAT-32"]],
+      ["unknown",[]],
+      ["candidate",["LAT-31"]],
+      ["candidate",["LOCK-34"]],
+      ["candidate",["LAT-31"]],
+      ["replay",[]],
+      ["hold",[]],
+      ["hold",[]],
+      ["hold",[]],
+      ["candidate",["IO-36"]],
+      ["candidate",["LAT-37"]],
+      ["candidate",["LOCK-38"]],
+      ["candidate",["LAT-37"]]
+    ]
+}

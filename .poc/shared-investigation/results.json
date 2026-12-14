@@ -1,0 +1,469 @@
+{
+  "sha256": {
+    "cases.json": "85e67d51f3a7262c4b900f75fee46eb28daef955e8158bbd10ee93270df6c144",
+    "expected.json": "5d4a9fe5959690afa8023eb5cb0903c420c2386e975b4cfa5c789e225c31c082",
+    "compare.py": "7dcec5ae1d8d687b5932fa82884b4e1ca5c04a1bdf5fd5e078bbbb0882f3dd95",
+    "samples.json": "1b59c6c9c2d39fbec852646fb39e03cdd5f58a20116e2292dbb1d632fdabc51f"
+  },
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:40:34) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "clock_resolution_s": 1e-07,
+  "repeats_per_mode": 1000,
+  "order": "initial AB, then AB/BA alternating",
+  "checks": {
+    "vpn": {
+      "A": {
+        "outputs": [
+          [
+            "candidate",
+            [
+              "AL-10",
+              "PATH-12"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-10",
+              "PATH-12"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-11"
+            ]
+          ],
+          [
+            "separate",
+            []
+          ],
+          [
+            "unknown",
+            []
+          ],
+          [
+            "replay",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "AL-10",
+              "PATH-12"
+            ]
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "AL-20"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-13",
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-13",
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "separate",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "AL-15"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-13",
+              "NOTICE-14"
+            ]
+          ]
+        ],
+        "scans": 14,
+        "reused": 0,
+        "version_rescans": 2,
+        "individual": 15
+      },
+      "B": {
+        "outputs": [
+          [
+            "candidate",
+            [
+              "AL-10",
+              "PATH-12"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-10",
+              "PATH-12"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-11"
+            ]
+          ],
+          [
+            "separate",
+            []
+          ],
+          [
+            "unknown",
+            []
+          ],
+          [
+            "replay",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "AL-10",
+              "PATH-12"
+            ]
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "AL-20"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-13",
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-13",
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "separate",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "AL-15"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "NOTICE-14"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "AL-13",
+              "NOTICE-14"
+            ]
+          ]
+        ],
+        "scans": 7,
+        "reused": 7,
+        "version_rescans": 2,
+        "individual": 15
+      }
+    },
+    "app": {
+      "A": {
+        "outputs": [
+          [
+            "candidate",
+            [
+              "LAT-31",
+              "POOL-33"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-31",
+              "POOL-33"
+            ]
+          ],
+          [
+            "separate",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "LAT-32"
+            ]
+          ],
+          [
+            "unknown",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "LAT-31"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LOCK-34"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-31"
+            ]
+          ],
+          [
+            "replay",
+            []
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "IO-36"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-37"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LOCK-38"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-37"
+            ]
+          ]
+        ],
+        "scans": 14,
+        "reused": 0,
+        "version_rescans": 3,
+        "individual": 15
+      },
+      "B": {
+        "outputs": [
+          [
+            "candidate",
+            [
+              "LAT-31",
+              "POOL-33"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-31",
+              "POOL-33"
+            ]
+          ],
+          [
+            "separate",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "LAT-32"
+            ]
+          ],
+          [
+            "unknown",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "LAT-31"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LOCK-34"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-31"
+            ]
+          ],
+          [
+            "replay",
+            []
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "hold",
+            []
+          ],
+          [
+            "candidate",
+            [
+              "IO-36"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-37"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LOCK-38"
+            ]
+          ],
+          [
+            "candidate",
+            [
+              "LAT-37"
+            ]
+          ]
+        ],
+        "scans": 9,
+        "reused": 5,
+        "version_rescans": 3,
+        "individual": 15
+      }
+    }
+  },
+  "timings": {
+    "vpn": {
+      "full": {
+        "A": {
+          "initial_ns": 30500,
+          "median_ns": 9900.0,
+          "p95_ns": 14100,
+          "peak_bytes": 4296
+        },
+        "B": {
+          "initial_ns": 39700,
+          "median_ns": 7400.0,
+          "p95_ns": 10400,
+          "peak_bytes": 4824
+        }
+      },
+      "first": {
+        "A": {
+          "initial_ns": 4200,
+          "median_ns": 900.0,
+          "p95_ns": 1300,
+          "peak_bytes": 1176
+        },
+        "B": {
+          "initial_ns": 2500,
+          "median_ns": 1000.0,
+          "p95_ns": 1400,
+          "peak_bytes": 1400
+        }
+      }
+    },
+    "app": {
+      "full": {
+        "A": {
+          "initial_ns": 18400,
+          "median_ns": 9800.0,
+          "p95_ns": 12800,
+          "peak_bytes": 4328
+        },
+        "B": {
+          "initial_ns": 10200,
+          "median_ns": 8400.0,
+          "p95_ns": 11000,
+          "peak_bytes": 5168
+        }
+      },
+      "first": {
+        "A": {
+          "initial_ns": 2500,
+          "median_ns": 800.0,
+          "p95_ns": 1100,
+          "peak_bytes": 1176
+        },
+        "B": {
+          "initial_ns": 1500,
+          "median_ns": 900.0,
+          "p95_ns": 1200,
+          "peak_bytes": 1400
+        }
+      }
+    }
+  }
+}

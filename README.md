@@ -1,6 +1,8 @@
 # Enterprise ITSM Incident Copilot
 
-障害対応で担当者が複数の情報源を集め、照合し、復旧方法を判断する作業を支援する。現在は本番・試作の設計案と、VPNの相関判定、OCR、アラーム検索の単独検証まで。統合アプリは未実装。
+障害対応で担当者が複数の情報源を集め、照合し、復旧方法を判断する作業を支援する。現在は本番・試作の設計案と、VPNの相関判定、OCR、アラーム検索、個別調査と共通調査の単独検証まで。統合アプリは未実装。
+
+[推論を呼ぶ条件](docs/INFERENCE.md) · [比較する業務と技術](docs/EXPERIMENTS.md) · [別PCでの版の照合と実行手順](docs/EXPERIMENTS.md#gitで別pcに渡す設計)
 
 ## 別のPCで再開する
 
@@ -28,6 +30,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B -m pytest --disable-plugin-autoload -q -p no:cacheprovider .poc
 ```
 
+- [共通調査の比較](.poc/shared-investigation/README.md#検証記録と再現方法)は別に標準ライブラリのテスト3件がある。共有版に必要なファイルがあるか確認し、既存の計測記録を上書きしない。
 - VPNの2条件とアラーム検索の境界試験の計3件は外部データ不要。入力例とOCRの測定記録はこのプロジェクトの合成例と測定結果。
 - SQLiteの計測にはアラームの474台版が必要。復元後に `python -B .poc/alarm-lookup/benchmark.py` を実行し、151条件の一致を確認する。処理時間は端末によって変わる。
 - OCRはWindowsの英語認識環境で [初回測定](.poc/ocr/RESULTS.md) と [拡大比較](.poc/ocr/COMPARISON.md) を参照する。リポジトリ直下でのパスは `.\.poc\ocr\measure-ocr.ps1` と `.\.poc\ocr\compare-ocr.ps1`。

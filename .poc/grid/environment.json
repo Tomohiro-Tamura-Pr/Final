@@ -1,0 +1,15 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel",
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "safetensors": "0.8.0",
+    "psutil": "7.2.2",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+  },
+  "threads": 4,
+  "offline": true
+}

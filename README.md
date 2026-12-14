@@ -1,12 +1,14 @@
 # Enterprise ITSM Incident Copilot
 
-障害対応で担当者が分散した情報を照合し、復旧方法を判断する作業を支援する。相関・検索・回答等の限定検証を実施し、技術選定に向けた再検証を計画中。統合アプリは未実装。
+障害対応で担当者が分散した情報を照合し、復旧方法を判断する作業を支援する。相関・検索・回答等の限定検証を実施し、検索の初回60条件を3周検証済み。統合アプリは未実装。
 
 **技術選定**　[PoC・検証計画](docs/POC_VALIDATION.md) · [具体的な候補27モデル](docs/MODEL_CANDIDATES.md) · [Qwen3-0.6Bを含む比較条件](docs/MODEL_CANDIDATES.md#L55)
 
 [推論を呼ぶ条件](docs/INFERENCE.md) · [比較する業務と技術](docs/EXPERIMENTS.md) · [別PCでの版の照合と実行手順](docs/EXPERIMENTS.md#gitで別pcに渡す設計)
 
-今回の設計共有には、追加検証のローカル資料（`.poc/automatic-correlation/`、`.poc/evidence/`、`.poc/loop/`、`.poc/reuse7/`）、モデル本体、外部データ、配布PDFを含めない。計画書には既存の実測値と今後の仮説を分けて記載した。
+**EXP-02のダブルチェック**　[Surface・別環境での照合手順](.poc/grid/CROSS_CHECK.md) · [検証結果と独立監査](.poc/grid/README.md) · [全60条件](.poc/grid/matrix.csv) · [DEC-043](docs/DECISION_LOG.md#L262)
+
+今回の共有には合成56問、検索資料、正解、比較処理、3周分の順位・得点・採点・計時と事後検算を含む。旧検証からは依存する `.poc/loop/lock.json` と `.poc/loop/search/` の `run.py`、`README.md` だけを収録した。その他のローカル検証、モデル本体、外部データ、配布PDFは含めない。
 
 ## 別のPCで再開する
 
@@ -26,12 +28,12 @@ Get-FileHash .\AI-Powered_Enterprise_ITSM_Incident_Copilot.pdf -Algorithm SHA256
 
 ## 単独検証を再現する場合
 
-検証時の環境はWindows、Python 3.14.10、pytest 9.2.0。次のコマンドはリポジトリ直下から実行する。仮想環境とテスト用のpytestが既にあればセットアップを省略できる。
+検証時の環境はWindows、Python 3.14.10、pytest 9.2.0。次のコマンドはリポジトリ直下から実行する。仮想環境とテスト用のpytestが既にあればセットアップを省略できる。ここではPyTorch等を必要とする検索エンジンのテストを除く。EXP-02の再採点と検索の再実行は[照合手順](.poc/grid/CROSS_CHECK.md)を参照。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install pytest==9.2.0
-.\.venv\Scripts\python.exe -B -m pytest --disable-plugin-autoload -q -p no:cacheprovider .poc
+.\.venv\Scripts\python.exe -B -m pytest --disable-plugin-autoload -q -p no:cacheprovider .poc --ignore=.poc/grid/engine
 ```
 
 - [共通調査の比較](.poc/shared-investigation/README.md#検証記録と再現方法)は別に標準ライブラリのテスト3件がある。共有版に必要なファイルがあるか確認し、既存の計測記録を上書きしない。
